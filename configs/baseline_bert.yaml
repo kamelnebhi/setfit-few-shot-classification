@@ -1,0 +1,21 @@
+model_id: bert-base-uncased
+output_dir: outputs/baseline
+seed: 42
+
+data:
+  dataset_id: SetFit/sst5
+  dataset_config: null
+  text_column: text
+  label_column: label
+  label_names: [very negative, negative, neutral, positive, very positive]   # set to null for CSV data
+  csv_path: null
+
+max_length: 128
+learning_rate: 2.0e-5
+batch_size: 32
+num_epochs: 5
+weight_decay: 0.01
+warmup_ratio: 0.06
+fp16: false                        # set true on a CUDA GPU
+metric_for_best_model: qwk
+save_model: false

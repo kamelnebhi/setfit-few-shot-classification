@@ -1,0 +1,21 @@
+model_id: sentence-transformers/paraphrase-mpnet-base-v2
+output_dir: outputs/setfit
+seed: 42
+
+data:
+  dataset_id: SetFit/sst5          # 5 ordinal classes (very negative .. very positive)
+  dataset_config: null
+  text_column: text
+  label_column: label
+  label_names: [very negative, negative, neutral, positive, very positive]   # set to null for CSV data
+  csv_path: null                   # set to use a local CSV instead
+  max_eval_samples: 200            # validation subset used for best-checkpoint selection
+  max_test_samples: null           # full test split
+
+shots_per_class: [8, 16, 32, 64]
+seeds: [0, 1, 2]
+
+batch_size: 32
+num_epochs: 1                      # contrastive epochs over generated pairs
+num_iterations: 20                 # pairs generated per example
+save_model: false

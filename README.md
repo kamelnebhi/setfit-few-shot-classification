@@ -50,7 +50,9 @@ python train_setfit.py --config configs/setfit_mpnet.yaml \
 
 ## Expected results
 
-Fill in after running. Test split, mean ± std over seeds:
+> **Status:** experiments in progress. The table below will be filled with measured numbers (no estimates).
+
+Test split, mean ± std over seeds:
 
 | Method | Examples / class | Accuracy | Macro-F1 | QWK |
 |---|---|---|---|---|
